@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131c">
+<title>Donut AFK Manager</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header><div><div class="eyebrow">CONTROL PANEL</div><h1>Donut AFK Manager</h1><p class="muted">Java Edition · Account manager</p></div><span id="connection" class="pill">CONNECTING</span></header>
+  <section class="stats">
+    <div class="stat"><span>Profiles</span><b id="total">0</b></div>
+    <div class="stat"><span>Online</span><b id="online">0</b></div>
+    <div class="stat"><span>Starting</span><b id="starting">0</b></div>
+  </section>
+  <section class="panel">
+    <div class="row between"><h2>Server settings</h2><button id="saveSettings" class="primary">Save settings</button></div>
+    <div class="java-settings">
+      <div><h3>Java Edition</h3><label>IP / hostname</label><input id="javaHost" placeholder="192.168.1.20"><label>Port</label><input id="javaPort" type="number" min="1" max="65535"><label>Version (blank = auto)</label><input id="javaVersion" placeholder="1.21.11"></div>
+    </div>
+    <label class="check"><input type="checkbox" id="autoReconnect"> Automatically retry unexpected disconnects</label>
+    <p class="hint">Random 2–6 second retry after transport loss; up to five consecutive failed reconnects. Never retries server kicks or authentication failures.</p>
+    <p class="hint">Save settings before starting a client.</p>
+  </section>
+  <section class="panel">
+    <div class="row between"><h2>Account profiles</h2><span class="muted">No profile cap</span></div>
+    <div id="accounts" class="accounts"><p class="muted">No profiles yet.</p></div>
+    <div class="row wrap actions"><button id="startSelected" class="primary">Start selected</button><button id="stopAll" class="danger">Stop all</button></div>
+  </section>
+  <section class="panel">
+    <h2>Add account profile</h2>
+    <form id="addForm">
+      <label>Display name</label><input id="name" maxlength="32" required placeholder="My Java account">
+      <label>Microsoft account email</label><input id="email" type="email" required placeholder="you@example.com">
+      <button class="primary full" type="submit">Add profile</button>
+    </form>
+    <p class="hint">Never enter your Microsoft password. Authentication uses Microsoft's device sign-in flow.</p>
+  </section>
+  <section class="panel"><div class="row between"><h2>Activity log</h2><button id="clearLogs">Clear display</button></div><div id="logs" class="logs"></div></section>
+  <p class="foot">Only connect to servers you own or where automated clients are explicitly permitted. This tool does not bypass AFK checks or server protections.</p>
+</main>
+<script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
